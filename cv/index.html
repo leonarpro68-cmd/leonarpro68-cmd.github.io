@@ -50,8 +50,8 @@
   <section class="section frame"><div class="frame-body">
     <h2 class="label">Robotics projects</h2>
     <div class="cv-entry"><div class="when">2026 &middot; ongoing</div><div>
-      <h3><a href="../projects/bipedo.html">Bipedo &mdash; 12-DOF bipedal robot</a></h3>
-      <p>Designed and 3D-printed a 1.57&nbsp;kg, 0.46&nbsp;m biped (12 STS3215 servos, Raspberry&nbsp;Pi&nbsp;5, IMU). CAD-to-MJCF generator; RL walking policy in mjlab (87&ndash;91&nbsp;% forward speed tracking, no falls) run sim-to-sim in Gazebo through a C++ plugin; real-leg tests with servo telemetry.</p>
+      <h3><a href="../projects/bipedo.html">ChaskiBot &mdash; 12-DOF bipedal robot</a></h3>
+      <p>Designed and 3D-printed a 1.57&nbsp;kg, 0.46&nbsp;m biped (12 serial-bus servos, Raspberry&nbsp;Pi&nbsp;5, IMU) that walks on real hardware with an RL policy running on board at 50&nbsp;Hz. CAD-to-MJCF generator; policy trained in mjlab with per-leg servo randomization (88&nbsp;% forward speed tracking in simulation) and checked sim-to-sim in Gazebo through a C++ plugin.</p>
     </div></div>
     <div class="cv-entry"><div class="when">2026 &middot; ongoing</div><div>
       <h3><a href="../projects/pentabot.html">Pentabot &mdash; 15-DOF five-legged robot</a> <span style="font-weight:400;color:var(--muted)">(team project)</span></h3>
@@ -63,7 +63,7 @@
     </div></div>
     <div class="cv-entry"><div class="when">2026 &middot; ongoing</div><div>
       <h3><a href="../projects/swarm.html">Swarmbots &mdash; Summit XL swarm simulation</a></h3>
-      <p>PUCP collaborative robotics research, simulation lead. Migration to ROS&nbsp;2 Jazzy / Gazebo Harmonic, 6 worlds, color-sorting pick-and-place cycle (3 robots, 6/6 pieces, 0 collisions), rosbag2 &rarr; HDF5 pipeline for ACT.</p>
+      <p>PUCP collaborative robotics research, simulation lead. Migration to ROS&nbsp;2 Jazzy / Gazebo Harmonic, 8 worlds, color-sorting pick-and-place cycle (3 robots, 6/6 pieces, 0 collisions), coordinated planning (MILP + A* + CBS), rosbag2 &rarr; HDF5 pipeline for ACT.</p>
     </div></div>
   </div></section>
 

@@ -34,8 +34,8 @@
         <div class="thumb"><img src="../assets/img/projects/bipedo-thumb.webp" width="480" height="480" alt="" loading="lazy"></div>
         <div class="frame-body">
           <div class="meta"><span class="status wip">In progress</span></div>
-          <h3>Bipedo: 12-DOF Bipedal Robot, from CAD to Reinforcement Learning</h3>
-          <p>A 3D-printed, 46&nbsp;cm biped with twelve Feetech STS3215 servos and a Raspberry&nbsp;Pi&nbsp;5. I designed it in Inventor, generate its MuJoCo model straight from the CAD, and trained a walking policy with mjlab that also walks in Gazebo. The right leg is built and tested on hardware.</p>
+          <h3>ChaskiBot: 12-DOF Bipedal Robot, from CAD to Walking Hardware</h3>
+          <p>A 3D-printed, 46&nbsp;cm biped with twelve serial-bus servos and a Raspberry&nbsp;Pi&nbsp;5. I designed it in Inventor, generate its MuJoCo model straight from the CAD, and trained its walking policy with reinforcement learning. The full robot is built and walks, running the policy on board at 50&nbsp;Hz.</p>
         </div>
       </a>
       <a class="frame project-row" href="../projects/pentabot.html">
@@ -59,9 +59,33 @@
         <div class="frame-body">
           <div class="meta"><span class="status research">Research</span></div>
           <h3>Swarmbots: Summit XL Swarm that Sorts Trash by Color</h3>
-          <p>A ROS&nbsp;2 Jazzy + Gazebo Harmonic simulation of mecanum Summit XLS robots with grippers and RGB-D cameras that pick up trash and deliver it to the depot of its color. The classic pipeline works; the goal is to record demonstrations and train an ACT imitation-learning policy.</p>
+          <p>A ROS&nbsp;2 Jazzy + Gazebo Harmonic simulation of mecanum Summit XLS robots with grippers and RGB-D cameras that pick up trash and deliver it to the depot of its color. The pick-up cycle works, and a newer coordinated planner (MILP + A* + CBS) completes the 3-robot mission in simulation. The goal is to record demonstrations and train an ACT imitation-learning policy.</p>
         </div>
       </a>
+  </section>
+
+  <section class="section">
+    <h2 class="label">Open-source tools</h2>
+    <div class="project-list" style="margin-top:0">
+      <a class="frame" href="https://github.com/leonarpro68-cmd/carro-inventor-mcp" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none">
+        <div class="frame-body">
+          <h3 style="margin-top:0">carro-inventor-mcp &rarr;</h3>
+          <p style="margin-bottom:0">An MCP server that lets Claude drive Autodesk Inventor: sketches, features, parameters, assemblies, exports and screenshots.</p>
+        </div>
+      </a>
+      <a class="frame" href="https://github.com/leonarpro68-cmd/carro-freecad-mcp" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none">
+        <div class="frame-body">
+          <h3 style="margin-top:0">carro-freecad-mcp &rarr;</h3>
+          <p style="margin-bottom:0">The same idea for FreeCAD, which is free and open source, through a small bridge add-on that listens only on localhost.</p>
+        </div>
+      </a>
+      <a class="frame" href="https://github.com/leonarpro68-cmd/inti-skills" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none">
+        <div class="frame-body">
+          <h3 style="margin-top:0">inti-skills &rarr;</h3>
+          <p style="margin-bottom:0">Claude skills for engineering work: LaTeX study guides with technical figures, and control-systems figures turned into structured JSON.</p>
+        </div>
+      </a>
+    </div>
   </section>
 
 </main>
