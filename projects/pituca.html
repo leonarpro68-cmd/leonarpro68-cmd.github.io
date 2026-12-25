@@ -28,8 +28,8 @@
   <article class="article">
     <a class="back" href="index.html">&larr; ALL PROJECTS</a>
     <h1>Pituca: Mobile Manipulator with a Voice-Controlled AI Agent</h1>
-    <div class="meta" style="margin-top:12px"><span class="status wip">In progress</span></div>
-    <p class="lead">A four-wheeled robot with an SO-101 arm that runs on a battery, with no cables. A PC does the thinking, a Raspberry&nbsp;Pi&nbsp;5 moves the hardware, and they talk over ROS&nbsp;2 Jazzy. I drive it with a DualSense controller, joint by joint or with inverse kinematics. You can also just talk to it: a Claude-based agent looks through its two cameras and moves the real robot.</p>
+    <div class="meta" style="margin-top:12px"><span class="status done">Finished</span></div>
+    <p class="lead">A four-wheeled robot with an SO-101 arm that runs on a battery, with no cables. A PC does the thinking, a Raspberry&nbsp;Pi&nbsp;5 moves the hardware, and they talk over ROS&nbsp;2 Jazzy. I drive it with a DualSense controller, joint by joint or with inverse kinematics. You can also just talk to it. Ask it to move and it does, or ask for an object and it picks it up, using its two cameras to measure the depth. The agent behind it runs on Claude.</p>
     <div class="tags"><span>ROS 2 JAZZY</span><span>INVERSE KINEMATICS</span><span>LLM AGENTS</span><span>SO-101</span><span>RASPBERRY PI 5</span></div>
 
     <div class="fig-grid" style="margin-top:26px">
@@ -44,6 +44,7 @@
       <li><b>AI agent</b> built on Claude, with tools to move the arm and the wheels. Every arm command goes through joint limits and interpolation before reaching the servos.</li>
       <li><b>Local voice, no cloud:</b> wake word, speech recognition with Whisper (faster-whisper), speech with Piper, and it can be interrupted while talking.</li>
       <li><b>No cables:</b> the whole robot runs on a LiPo battery.</li>
+      <li><b>Picks up objects:</b> it positions its two cameras to measure how far the object is, then grabs it with the gripper.</li>
       <li><b>Eyes:</b> two cameras, one on the turret and one on the gripper. They take a photo when the agent asks for one, and Claude describes the scene.</li>
     </ul>
 
@@ -109,10 +110,9 @@
       <tr><th>I/O</th><td>2 USB cameras (turret and gripper), DualSense controller</td></tr>
     </table>
 
-    <h2><span class="n">06</span>Next steps</h2>
+    <h2><span class="n">06</span>What I might add</h2>
     <ul>
-      <li>Get it to pick up an object it sees when I ask for it by voice.</li>
-      <li>Record demonstrations with two cameras for a LeRobot dataset.</li>
+      <li>Recorded demonstrations with both cameras, for a LeRobot dataset.</li>
     </ul>
 
   </article>
