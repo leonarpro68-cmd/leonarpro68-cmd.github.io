@@ -29,12 +29,12 @@
     <a class="back" href="index.html">&larr; ALL PROJECTS</a>
     <h1>ArmCar: Mobile Manipulator with a Voice-Controlled AI Agent</h1>
     <div class="meta" style="margin-top:12px"><span class="status wip">In progress</span></div>
-    <p class="lead">A wheeled robot with an SO-101 arm, split between a PC (brain) and a Raspberry&nbsp;Pi&nbsp;5 (body) over ROS&nbsp;2 Jazzy. It is driven with a DualSense controller, joint by joint or with inverse kinematics, and has a Claude-based agent you talk to by voice that can look through a webcam and moves the real arm.</p>
+    <p class="lead">A wheeled robot with an SO-101 arm. A PC does the thinking, a Raspberry&nbsp;Pi&nbsp;5 moves the hardware, and they talk over ROS&nbsp;2 Jazzy. I drive it with a DualSense controller, joint by joint or with inverse kinematics. You can also just talk to it: a Claude-based agent looks through a webcam and moves the real arm.</p>
     <div class="tags"><span>ROS 2 JAZZY</span><span>INVERSE KINEMATICS</span><span>LLM AGENTS</span><span>SO-101</span><span>RASPBERRY PI 5</span></div>
 
     <figure>
       <div class="frame"><img src="../assets/img/projects/armcar-rviz-alcanzando.webp" width="900" height="595" alt="SO-101 arm in RViz reaching forward" loading="lazy"></div>
-      <figcaption>Fig. 1 &mdash; SO-101 arm in RViz, reaching forward.</figcaption>
+      <figcaption>Fig. 1. SO-101 arm in RViz, reaching forward.</figcaption>
     </figure>
 
     <h2><span class="n">01</span>What it does</h2>
@@ -48,7 +48,7 @@
     </ul>
 
     <h2><span class="n">02</span>Voice agent on the real arm</h2>
-    <p>The voice agent now drives the real SO-101, not just RViz. Everything runs as in the architecture below: the wake word (&ldquo;Pituca&rdquo;) and speech recognition on the PC, Claude decides which arm tool to call, the command goes through limits and interpolation, and the Raspberry&nbsp;Pi&nbsp;5 moves the servos while the OLED face reacts. In the clip I ask it, in Spanish, to move the arm, raise it, go back home and close the gripper. Turn on subtitles for an English translation.</p>
+    <p>The voice agent now moves the real SO-101, not only the one in RViz. The PC listens for the wake word (&ldquo;Pituca&rdquo;) and transcribes what I say. Claude picks the arm tool to call, the command goes through limits and interpolation, and the Raspberry&nbsp;Pi&nbsp;5 moves the servos while the OLED face reacts. In the clip I ask it, in Spanish, to move the arm, raise it, go back home and close the gripper. There are English subtitles.</p>
     <figure>
       <div class="frame" style="max-width:420px">
         <video controls playsinline preload="metadata" poster="../assets/video/armcar-voice-real-arm-poster.jpg" width="406" height="720" style="width:100%;height:auto;display:block">
@@ -57,15 +57,15 @@
           <track kind="subtitles" src="../assets/video/armcar-voice-real-arm.es.vtt" srclang="es" label="Espa&ntilde;ol">
         </video>
       </div>
-      <figcaption>Fig. 2 &mdash; Voice commands to the real arm (audio in Spanish, English subtitles).</figcaption>
+      <figcaption>Fig. 2. Voice commands to the real arm (audio in Spanish, English subtitles).</figcaption>
     </figure>
     <div class="fig-grid">
-      <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/armcar-real-home.webp" width="576" height="720" alt="Real SO-101 arm at home with the gripper open, Raspberry Pi with OLED face behind" loading="lazy"></div><figcaption>Fig. 3a &mdash; &ldquo;Go back home&rdquo;: rest pose, gripper open.</figcaption></figure>
-      <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/armcar-real-up.webp" width="576" height="720" alt="Real SO-101 arm stretched upward" loading="lazy"></div><figcaption>Fig. 3b &mdash; &ldquo;Move the arm up&rdquo;.</figcaption></figure>
+      <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/armcar-real-home.webp" width="576" height="720" alt="Real SO-101 arm at home with the gripper open, Raspberry Pi with OLED face behind" loading="lazy"></div><figcaption>Fig. 3a. &ldquo;Go back home&rdquo;: rest pose, gripper open.</figcaption></figure>
+      <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/armcar-real-up.webp" width="576" height="720" alt="Real SO-101 arm stretched upward" loading="lazy"></div><figcaption>Fig. 3b. &ldquo;Move the arm up&rdquo;.</figcaption></figure>
     </div>
     <figure>
       <div class="frame photo"><img src="../assets/img/projects/armcar-oled-face.webp" width="420" height="420" alt="Close-up of the OLED face on the Raspberry Pi" loading="lazy"></div>
-      <figcaption>Fig. 4 &mdash; Detail: the animated OLED face on the Pi (crop from the video).</figcaption>
+      <figcaption>Fig. 4. Detail: the animated OLED face on the Pi (crop from the video).</figcaption>
     </figure>
 
     <h2><span class="n">03</span>Architecture</h2>

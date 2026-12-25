@@ -29,7 +29,7 @@
     <a class="back" href="index.html">&larr; ALL PROJECTS</a>
     <h1>Pentabot: Five-Legged Robot Trained to Walk Without Encoders</h1>
     <div class="meta" style="margin-top:12px"><span class="status wip">In progress</span></div>
-    <p class="lead">A 15-DOF five-legged robot with hobby MG995 servos, which give no position feedback. I modeled it in MuJoCo from the CAD and trained a PPO policy that walks using only the IMU, the joystick command and its own past actions, so it can run on the real hardware.</p>
+    <p class="lead">Five legs, 15 joints and cheap MG995 servos that can't tell you where they are. I modeled the robot in MuJoCo from the CAD and trained a PPO policy that gets by with the IMU, the joystick command and its own past actions. That's all the real robot can measure. So far it walks in simulation.</p>
     <div class="tags"><span>LEGGED ROBOTS</span><span>REINFORCEMENT LEARNING</span><span>MUJOCO / MJLAB</span><span>ESP32</span><span>TEAM PROJECT</span></div>
     <p style="margin-top:16px;font-family:var(--mono);font-size:13px"><a href="https://github.com/leonarpro68-cmd/Pentabot" target="_blank" rel="noopener">Code and docs on GitHub &rarr; Pentabot</a></p>
 
@@ -39,33 +39,33 @@
           <source src="../assets/video/pentabot-walk.mp4" type="video/mp4">
         </video>
       </div>
-      <figcaption>Fig. 1 &mdash; Encoder-free policy in simulation: standing &rarr; forward &rarr; turn &rarr; sideways.</figcaption>
+      <figcaption>Fig. 1. Encoder-free policy in simulation: standing &rarr; forward &rarr; turn &rarr; sideways.</figcaption>
     </figure>
 
     <h2><span class="n">01</span>The problem</h2>
-    <p>The robot uses TowerPro MG995 hobby servos, which do not report their position. A standard locomotion policy needs joint positions and velocities as inputs, so it could never run on this hardware. The goal was a policy that walks with only what the real robot can measure.</p>
+    <p>TowerPro MG995 servos are cheap, but they don't report their position. A normal walking policy needs joint positions and velocities, so it could never run on this robot. We needed one that walks with only what the hardware can measure.</p>
 
     <h2><span class="n">02</span>Specs</h2>
     <table class="specs">
       <tr><th>Legs</th><td>5, spaced 72&deg;</td></tr>
-      <tr><th>Joints</th><td>15 &mdash; hip yaw, hip pitch and knee per leg</td></tr>
+      <tr><th>Joints</th><td>15: hip yaw, hip pitch and knee per leg</td></tr>
       <tr><th>Servos</th><td>TowerPro MG995 at 6&nbsp;V (stall &asymp;0.98&nbsp;N&middot;m, no position feedback)</td></tr>
       <tr><th>Model mass</th><td>2.47&nbsp;kg</td></tr>
       <tr><th>Standing torso height</th><td>0.196&nbsp;m</td></tr>
       <tr><th>Planned controller</th><td>ESP32 DevKit + PCA9685 + IMU, DualSense controller</td></tr>
     </table>
     <div class="fig-grid">
-      <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/pentabot-iso.webp" width="1200" height="675" alt="Pentabot MuJoCo model, isometric view" loading="lazy"></div><figcaption>Fig. 2a &mdash; MuJoCo model built from the Inventor CAD.</figcaption></figure>
-      <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/pentabot-arriba.webp" width="1200" height="675" alt="Pentabot, top view" loading="lazy"></div><figcaption>Fig. 2b &mdash; Top view: five legs at 72&deg;.</figcaption></figure>
+      <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/pentabot-iso.webp" width="1200" height="675" alt="Pentabot MuJoCo model, isometric view" loading="lazy"></div><figcaption>Fig. 2a. MuJoCo model built from the Inventor CAD.</figcaption></figure>
+      <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/pentabot-arriba.webp" width="1200" height="675" alt="Pentabot, top view" loading="lazy"></div><figcaption>Fig. 2b. Top view: five legs at 72&deg;.</figcaption></figure>
     </div>
     <div class="fig-grid">
-      <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/pentabot-colisiones.webp" width="1200" height="675" alt="Collision geometry" loading="lazy"></div><figcaption>Fig. 3a &mdash; Collision geometry: convex hulls and spherical feet.</figcaption></figure>
-      <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/pentabot-render-cad.webp" width="1080" height="720" alt="CAD pose" loading="lazy"></div><figcaption>Fig. 3b &mdash; CAD pose.</figcaption></figure>
+      <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/pentabot-colisiones.webp" width="1200" height="675" alt="Collision geometry" loading="lazy"></div><figcaption>Fig. 3a. Collision geometry: convex hulls and spherical feet.</figcaption></figure>
+      <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/pentabot-render-cad.webp" width="1080" height="720" alt="CAD pose" loading="lazy"></div><figcaption>Fig. 3b. CAD pose.</figcaption></figure>
     </div>
 
     <h2><span class="n">03</span>Encoder-free policy</h2>
     <ul>
-      <li><b>Inputs (130):</b> 26 values &times; 5 steps of history (100&nbsp;ms) &mdash; IMU angular velocity, projected gravity, joystick command, an internal gait clock, and the policy&rsquo;s own previous actions.</li>
+      <li><b>Inputs (130):</b> 26 values &times; 5 steps of history (100&nbsp;ms): IMU angular velocity, projected gravity, joystick command, an internal gait clock, and the policy&rsquo;s own previous actions.</li>
       <li><b>Network:</b> MLP 130&rarr;256&rarr;128&rarr;128&rarr;15, ELU, &asymp;84k parameters (&asymp;336&nbsp;KB in float32), small enough for a microcontroller.</li>
       <li><b>Output:</b> joint targets at 50&nbsp;Hz. Commands: v<sub>x</sub>, v<sub>y</sub> &isin; [&minus;0.2, 0.2]&nbsp;m/s, &omega;<sub>z</sub> &isin; [&minus;0.6, 0.6]&nbsp;rad/s.</li>
       <li><b>Training:</b> PPO in mjlab, 5000 iterations (&asymp;5&nbsp;h).</li>
@@ -87,7 +87,7 @@
     </table>
     <figure>
       <div class="frame"><img src="../assets/img/projects/pentabot-eval.webp" width="1600" height="549" alt="Evaluation charts with and without encoders" loading="lazy"></div>
-      <figcaption>Fig. 4 &mdash; Speed tracking, falls and servo torque per command, with and without encoders.</figcaption>
+      <figcaption>Fig. 4. Speed tracking, falls and servo torque per command, with and without encoders.</figcaption>
     </figure>
 
     <h2><span class="n">05</span>Next steps</h2>

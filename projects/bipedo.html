@@ -29,7 +29,7 @@
     <a class="back" href="index.html">&larr; ALL PROJECTS</a>
     <h1>ChaskiBot: 12-DOF Bipedal Robot, from CAD to Walking Hardware</h1>
     <div class="meta" style="margin-top:12px"><span class="status wip">In progress</span></div>
-    <p class="lead">A 3D-printed, 46&nbsp;cm biped with twelve serial-bus servos and a Raspberry&nbsp;Pi&nbsp;5. I designed it in Inventor, generate its MuJoCo model straight from the CAD, and trained its walking policy with reinforcement learning. The full robot is built and walks, running the policy on board at 50&nbsp;Hz.</p>
+    <p class="lead">My 46&nbsp;cm biped, 3D-printed, with twelve serial-bus servos and a Raspberry&nbsp;Pi&nbsp;5. I designed it in Inventor, built the MuJoCo model straight from the CAD and trained it to walk with reinforcement learning. It's fully assembled now, and it walks with the policy running on board at 50&nbsp;Hz.</p>
     <div class="tags"><span>LEGGED ROBOTS</span><span>REINFORCEMENT LEARNING</span><span>MUJOCO / MJLAB</span><span>GAZEBO</span><span>SIM-TO-REAL</span><span>INVENTOR</span></div>
     <p style="margin-top:16px;font-family:var(--mono);font-size:13px"><a href="https://github.com/leonarpro68-cmd/chaskibot" target="_blank" rel="noopener">On-board code and policy on GitHub &rarr; chaskibot</a></p>
 
@@ -43,15 +43,15 @@
     </figure>
     <figure>
       <div class="frame photo"><img src="../assets/img/projects/bipedo-real.webp" width="720" height="955" alt="Assembled ChaskiBot robot on a desk" loading="lazy"></div>
-      <figcaption>Fig. 1 &mdash; Full mechanical assembly. Blue and black PLA, Raspberry&nbsp;Pi&nbsp;5 inside the torso cage.</figcaption>
+      <figcaption>Fig. 1. Full mechanical assembly. Blue and black PLA, Raspberry&nbsp;Pi&nbsp;5 inside the torso cage.</figcaption>
     </figure>
 
     <h2><span class="n">01</span>Goal</h2>
-    <p>Build a small, low-cost biped that I understand end to end, from each printed part to the walking controller, and use it to learn the full legged-robot workflow: CAD &rarr; simulation model &rarr; RL training &rarr; sim-to-sim check &rarr; hardware.</p>
+    <p>I wanted a small, cheap biped that I understand completely, from each printed part to the walking controller. It was also my way to learn how a legged robot gets made: CAD, simulation model, RL training, a check in a second simulator, and then hardware.</p>
 
     <h2><span class="n">02</span>Specs</h2>
     <table class="specs">
-      <tr><th>Degrees of freedom</th><td>12 &mdash; per leg: hip pitch, roll and yaw &middot; knee &middot; ankle roll and pitch</td></tr>
+      <tr><th>Degrees of freedom</th><td>12 in total. Per leg: hip pitch, roll and yaw &middot; knee &middot; ankle roll and pitch</td></tr>
       <tr><th>Actuators</th><td>12&nbsp;V serial-bus servos: 6 Waveshare ST3215 in one leg, 6 Feetech STS3215 in the other</td></tr>
       <tr><th>Control</th><td>Raspberry&nbsp;Pi&nbsp;5 &rarr; USB adapter &rarr; servo bus at 1&nbsp;Mbps; BMI088 IMU over I2C; DualSense controller (cable, Bluetooth or Wi-Fi)</td></tr>
       <tr><th>Mass</th><td>1.568&nbsp;kg</td></tr>
@@ -60,7 +60,7 @@
     </table>
 
     <h2><span class="n">03</span>Mechanical design</h2>
-    <p>All parts were modeled in Autodesk Inventor around a common servo interface, so every leg segment bolts to the same pattern. The torso was redesigned (v2) to be symmetric and to carry the battery, electronics and a handle close to the hip axis.</p>
+    <p>I modeled every part in Autodesk Inventor around one servo interface, so all the leg segments bolt to the same pattern. Then I redesigned the torso. Version 2 is symmetric and carries the battery, the electronics and a handle close to the hip axis.</p>
     <table class="specs">
       <tr><th>Torso</th><td><b>v1</b></td><td><b>v2</b></td></tr>
       <tr><th>Mass (with hip servos and electronics)</th><td>782&nbsp;g</td><td>642&nbsp;g</td></tr>
@@ -71,28 +71,28 @@
     <h2><span class="n">04</span>From CAD to simulation</h2>
     <p>A Python generator (<code>gen_mjcf.py</code>) reads the Inventor export (one STL per part plus their positions) and builds the MuJoCo model part by part, using masses weighed on a scale, joint ranges measured on the robot and the real axis of every servo. Physics uses simple boxes; the soles are the envelope of the four TPU heel pads.</p>
     <div class="fig-grid">
-      <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/bipedo-sim-34.webp" width="528" height="648" alt="MuJoCo model with the colors of the printed robot" loading="lazy"></div><figcaption>Fig. 2a &mdash; MuJoCo model, colored like the printed robot.</figcaption></figure>
-      <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/bipedo-sim-side.webp" width="528" height="648" alt="MuJoCo model, side view" loading="lazy"></div><figcaption>Fig. 2b &mdash; Side view, standing pose.</figcaption></figure>
+      <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/bipedo-sim-34.webp" width="528" height="648" alt="MuJoCo model with the colors of the printed robot" loading="lazy"></div><figcaption>Fig. 2a. MuJoCo model, colored like the printed robot.</figcaption></figure>
+      <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/bipedo-sim-side.webp" width="528" height="648" alt="MuJoCo model, side view" loading="lazy"></div><figcaption>Fig. 2b. Side view, standing pose.</figcaption></figure>
     </div>
     <figure>
       <div class="frame"><img src="../assets/img/projects/bipedo-collisions.webp" width="960" height="600" alt="Visual meshes and collision boxes" loading="lazy"></div>
-      <figcaption>Fig. 3 &mdash; Left: visual meshes. Right: collision boxes used by the physics.</figcaption>
+      <figcaption>Fig. 3. Left: visual meshes. Right: collision boxes used by the physics.</figcaption>
     </figure>
     <p>The servo model was identified from 97 public test runs of the STS3215 12&nbsp;V (BAM model m1): kp&nbsp;=&nbsp;33.9&nbsp;N&middot;m/rad, kd&nbsp;=&nbsp;1.07&nbsp;N&middot;m&middot;s/rad, armature 0.029&nbsp;kg&middot;m&sup2;, friction 0.217&nbsp;N&middot;m, torque limit 2.94&nbsp;N&middot;m at stall falling to 0 at 4.72&nbsp;rad/s.</p>
 
     <h2><span class="n">05</span>Walking policy (MuJoCo / mjlab)</h2>
-    <p>These are the results of the first policy; the one on the real robot was retrained later (section&nbsp;08). It is a velocity-tracking task on flat ground, trained with 4096 parallel environments on an RTX&nbsp;4060: 6000 iterations in 2&nbsp;h&nbsp;29&nbsp;min. The policy maps 47 observations to 12 joint targets at 50&nbsp;Hz and does not fall under any of the tested commands.</p>
+    <p>These numbers are from the first policy. I retrained the one on the real robot later (section&nbsp;08). The task is to follow a velocity command on flat ground, with 4096 robots training in parallel on an RTX&nbsp;4060: 6000 iterations in 2&nbsp;h&nbsp;29&nbsp;min. The policy takes 47 observations and outputs 12 joint targets at 50&nbsp;Hz. It didn't fall under any command I tested.</p>
     <figure>
       <div class="frame" style="max-width:560px">
         <video autoplay muted loop playsinline preload="metadata" poster="../assets/video/bipedo-mujoco-walk-poster.jpg" width="480" height="360" style="width:100%;height:auto;display:block">
           <source src="../assets/video/bipedo-mujoco-walk.mp4" type="video/mp4">
         </video>
       </div>
-      <figcaption>Fig. 4 &mdash; Trained policy walking in MuJoCo (visuals from the earlier gray model).</figcaption>
+      <figcaption>Fig. 4. Trained policy walking in MuJoCo (visuals from the earlier gray model).</figcaption>
     </figure>
     <figure>
       <div class="frame"><img src="../assets/img/projects/bipedo-gait-sequence.webp" width="1600" height="200" alt="One gait cycle in MuJoCo" loading="lazy"></div>
-      <figcaption>Fig. 5 &mdash; One gait cycle.</figcaption>
+      <figcaption>Fig. 5. One gait cycle.</figcaption>
     </figure>
     <table class="specs">
       <tr><th>Command</th><td><b>Actual / commanded speed</b></td></tr>
@@ -107,28 +107,28 @@
     <p>The same <code>policy.onnx</code> runs inside Gazebo Harmonic through a C++ gz-sim plugin, with the SDF generated from the MuJoCo model. Servo armature turned out to be essential (without it the policy falls even in MuJoCo); SDF has no armature, so each joint gets a rotor coupled with a 1:100 <code>mimic</code>, which requires the bullet-featherstone engine. It walks without falling on every command, but tracks worse than in MuJoCo (forward 0.35&nbsp;m/s: 49&nbsp;% vs 88&nbsp;%); time step, friction smoothing and foot slip are already ruled out.</p>
     <figure>
       <div class="frame photo"><img src="../assets/img/projects/bipedo-gazebo.webp" width="540" height="420" alt="ChaskiBot walking in Gazebo" loading="lazy"></div>
-      <figcaption>Fig. 6 &mdash; The MuJoCo-trained policy walking in Gazebo Harmonic.</figcaption>
+      <figcaption>Fig. 6. The MuJoCo-trained policy walking in Gazebo Harmonic.</figcaption>
     </figure>
 
     <h2><span class="n">07</span>First hardware test: one leg</h2>
-    <p>Before building the whole robot, I assembled the right leg with six 7.4&nbsp;V servos and drove it with a PS5 controller. A logging tool showed, per servo, angle, load (% of stall torque), torque, current, temperature and voltage, and saved every session to CSV.</p>
+    <p>Before building the whole robot, I assembled the right leg with six 7.4&nbsp;V servos and moved it with a PS5 controller. A logging tool showed the angle, load (% of stall torque), torque, current, temperature and voltage of each servo, and saved every session to CSV.</p>
     <figure>
       <div class="frame" style="max-width:420px">
         <video controls playsinline preload="metadata" poster="../assets/video/bipedo-leg-test-poster.jpg" width="406" height="720" style="width:100%;height:auto;display:block">
           <source src="../assets/video/bipedo-leg-test.mp4" type="video/mp4">
         </video>
       </div>
-      <figcaption>Fig. 7 &mdash; Single-leg motor test, robot hanging from a frame.</figcaption>
+      <figcaption>Fig. 7. Single-leg motor test, robot hanging from a frame.</figcaption>
     </figure>
     <figure>
       <div class="frame photo"><img src="../assets/img/projects/bipedo-leg-load.webp" width="1000" height="945" alt="Load of each servo across four test sessions" loading="lazy"></div>
-      <figcaption>Fig. 8 &mdash; Servo load in the four test sessions (&asymp;13&nbsp;min total).</figcaption>
+      <figcaption>Fig. 8. Servo load in the four test sessions (&asymp;13&nbsp;min total).</figcaption>
     </figure>
     <p>In those sessions no servo went above 38&nbsp;% of its stall torque, which matches the model (moving the leg in the air needs at most &asymp;0.39&nbsp;N&middot;m). <b>But the 7.4&nbsp;V servo is not enough to walk:</b> in simulation, walking at 0.35&nbsp;m/s asks for 2.3&ndash;2.4&nbsp;N&middot;m peaks at hip, knee and ankle, above the 1.91&nbsp;N&middot;m of the 7.4&nbsp;V servo for about 7&nbsp;% of the time. The finished robot runs on 12&nbsp;V.</p>
 
     <h2><span class="n">08</span>Walking on the real robot</h2>
-    <p>The Raspberry&nbsp;Pi&nbsp;5 reads the IMU and the 12 servos, runs <code>policy.onnx</code> and sends the joint targets 50 times per second. The two legs use different servos, so the policy was retrained with the response of each leg randomized separately (up to 160&nbsp;ms of delay and variable stiffness), on top of friction, masses and pushes.</p>
-    <p>For safety, the program stops or powers off the robot if the torso tilts more than 45&deg;, a hip opens more than 30&deg;, a servo or the IMU stops responding, the battery runs low, or the controller disconnects.</p>
+    <p>The Raspberry&nbsp;Pi&nbsp;5 reads the IMU and the 12 servos, runs <code>policy.onnx</code> and sends new joint targets 50 times per second. The two legs don't have the same servos, so I retrained the policy with a different random servo response for each leg (up to 160&nbsp;ms of delay, variable stiffness), plus random friction, masses and pushes.</p>
+    <p>It also knows when to stop. If the torso tilts more than 45&deg;, a hip opens more than 30&deg;, a servo or the IMU stops answering, the battery runs low or the controller disconnects, the program stops the robot or cuts the power to the servos.</p>
     <p>Speed tracking of the on-board controller, measured in MuJoCo:</p>
     <table class="specs">
       <tr><th>Command</th><td><b>Actual / commanded speed</b></td></tr>
@@ -139,19 +139,19 @@
     </table>
 
     <h2><span class="n">09</span>SismoBot: walking through aftershocks (simulation)</h2>
-    <p>A team hackathon project (December 2026) built on ChaskiBot: a simulated search-and-rescue mission where the robot looks for victims and takes a safe stance when the ground shakes. In simulation it completed 20 of 20 missions with aftershocks. The policy and its documentation are in <a href="https://github.com/leonarpro68-cmd/politica-rl-bipedos-vibracion-sismica" target="_blank" rel="noopener">this repository</a>.</p>
+    <p>SismoBot is a hackathon project we did as a team in December 2026, using ChaskiBot. The robot looks for victims and takes a safe stance when the ground shakes. It finished 20 of 20 missions with aftershocks, all in simulation. The policy and its documentation are in <a href="https://github.com/leonarpro68-cmd/politica-rl-bipedos-vibracion-sismica" target="_blank" rel="noopener">this repository</a>.</p>
     <figure>
       <div class="frame">
         <video controls muted playsinline preload="metadata" poster="../assets/video/chaskibot-sismobot-poster.jpg" width="960" height="540" style="width:100%;height:auto;display:block">
           <source src="../assets/video/chaskibot-sismobot.mp4" type="video/mp4">
         </video>
       </div>
-      <figcaption>Fig. 9 &mdash; SismoBot in simulation: building, supermarket and warehouse (72&nbsp;s, in Spanish).</figcaption>
+      <figcaption>Fig. 9. SismoBot in simulation: building, supermarket and warehouse (72&nbsp;s, in Spanish).</figcaption>
     </figure>
 
     <h2><span class="n">10</span>Next steps</h2>
     <ul>
-      <li>Finish the training specific to seismic vibration, which is still in development.</li>
+      <li>Finish the training for seismic vibration. It's still in development.</li>
       <li>Close the MuJoCo&ndash;Gazebo tracking gap.</li>
     </ul>
 

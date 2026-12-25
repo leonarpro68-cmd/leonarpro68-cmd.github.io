@@ -27,7 +27,7 @@
 <main>
   <div class="page-head">
     <h1>Projects</h1>
-    <p>What I am building right now. Most of these are still in progress, so each page says what works today and what comes next. Questions, ideas and feedback are welcome.</p>
+    <p>What I'm working on right now. Most of it isn't finished, so each page says what works today and what's missing. If you have a question or an idea, write to me.</p>
   </div>
   <section class="project-list">
       <a class="frame project-row" href="../projects/bipedo.html">
@@ -35,7 +35,7 @@
         <div class="frame-body">
           <div class="meta"><span class="status wip">In progress</span></div>
           <h3>ChaskiBot: 12-DOF Bipedal Robot, from CAD to Walking Hardware</h3>
-          <p>A 3D-printed, 46&nbsp;cm biped with twelve serial-bus servos and a Raspberry&nbsp;Pi&nbsp;5. I designed it in Inventor, generate its MuJoCo model straight from the CAD, and trained its walking policy with reinforcement learning. The full robot is built and walks, running the policy on board at 50&nbsp;Hz.</p>
+          <p>My 46&nbsp;cm biped, 3D-printed, with twelve serial-bus servos and a Raspberry&nbsp;Pi&nbsp;5. I designed it in Inventor, built the MuJoCo model straight from the CAD and trained it to walk with reinforcement learning. It's fully assembled now, and it walks with the policy running on board at 50&nbsp;Hz.</p>
         </div>
       </a>
       <a class="frame project-row" href="../projects/pentabot.html">
@@ -43,7 +43,7 @@
         <div class="frame-body">
           <div class="meta"><span class="status wip">In progress</span></div>
           <h3>Pentabot: Five-Legged Robot Trained to Walk Without Encoders</h3>
-          <p>A 15-DOF five-legged robot with hobby MG995 servos, which give no position feedback. I modeled it in MuJoCo from the CAD and trained a PPO policy that walks using only the IMU, the joystick command and its own past actions, so it can run on the real hardware.</p>
+          <p>Five legs, 15 joints and cheap MG995 servos that can't tell you where they are. I modeled the robot in MuJoCo from the CAD and trained a PPO policy that gets by with the IMU, the joystick command and its own past actions. That's all the real robot can measure. So far it walks in simulation.</p>
         </div>
       </a>
       <a class="frame project-row" href="../projects/armcar.html">
@@ -51,7 +51,7 @@
         <div class="frame-body">
           <div class="meta"><span class="status wip">In progress</span></div>
           <h3>ArmCar: Mobile Manipulator with a Voice-Controlled AI Agent</h3>
-          <p>A wheeled robot with an SO-101 arm, split between a PC (brain) and a Raspberry&nbsp;Pi&nbsp;5 (body) over ROS&nbsp;2 Jazzy. It is driven with a DualSense controller, joint by joint or with inverse kinematics, and has a Claude-based agent you talk to by voice that can look through a webcam and moves the real arm.</p>
+          <p>A wheeled robot with an SO-101 arm. A PC does the thinking, a Raspberry&nbsp;Pi&nbsp;5 moves the hardware, and they talk over ROS&nbsp;2 Jazzy. I drive it with a DualSense controller, joint by joint or with inverse kinematics. You can also just talk to it: a Claude-based agent looks through a webcam and moves the real arm.</p>
         </div>
       </a>
       <a class="frame project-row" href="../projects/swarm.html">
@@ -59,7 +59,7 @@
         <div class="frame-body">
           <div class="meta"><span class="status research">Research</span></div>
           <h3>Swarmbots: Summit XL Swarm that Sorts Trash by Color</h3>
-          <p>A ROS&nbsp;2 Jazzy + Gazebo Harmonic simulation of mecanum Summit XLS robots with grippers and RGB-D cameras that pick up trash and deliver it to the depot of its color. The pick-up cycle works, and a newer coordinated planner developed by a teammate (MILP + A* + CBS) completes the 3-robot mission in simulation. The goal is to record demonstrations and train an ACT imitation-learning policy.</p>
+          <p>Summit XLS robots with mecanum wheels, grippers and RGB-D cameras pick up trash and take each piece to the depot of its color, in ROS&nbsp;2 Jazzy and Gazebo Harmonic. The pick-up cycle works. A teammate also built a coordinated planner (MILP + A* + CBS) that completes the 3-robot mission in simulation. Next we want to record demonstrations and train an ACT imitation-learning policy.</p>
         </div>
       </a>
   </section>
@@ -70,19 +70,19 @@
       <a class="frame" href="https://github.com/leonarpro68-cmd/carro-inventor-mcp" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none">
         <div class="frame-body">
           <h3 style="margin-top:0">carro-inventor-mcp &rarr;</h3>
-          <p style="margin-bottom:0">An MCP server that lets Claude drive Autodesk Inventor: sketches, features, parameters, assemblies, exports and screenshots.</p>
+          <p style="margin-bottom:0">My MCP server for Autodesk Inventor. With it, Claude can sketch, model parts, change parameters, put assemblies together and export them.</p>
         </div>
       </a>
       <a class="frame" href="https://github.com/leonarpro68-cmd/carro-freecad-mcp" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none">
         <div class="frame-body">
           <h3 style="margin-top:0">carro-freecad-mcp &rarr;</h3>
-          <p style="margin-bottom:0">The same idea for FreeCAD, which is free and open source, through a small bridge add-on that listens only on localhost.</p>
+          <p style="margin-bottom:0">The same thing for FreeCAD, so you don't need an Inventor license. A small add-on connects the two, and it only listens on localhost.</p>
         </div>
       </a>
       <a class="frame" href="https://github.com/leonarpro68-cmd/inti-skills" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none">
         <div class="frame-body">
           <h3 style="margin-top:0">inti-skills &rarr;</h3>
-          <p style="margin-bottom:0">Claude skills for engineering work: LaTeX study guides with technical figures, and control-systems figures turned into structured JSON.</p>
+          <p style="margin-bottom:0">Two Claude skills I made for engineering work. One writes LaTeX study guides with proper figures, the other reads control-systems diagrams and turns them into JSON.</p>
         </div>
       </a>
     </div>
