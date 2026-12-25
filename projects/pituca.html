@@ -33,8 +33,8 @@
     <div class="tags"><span>ROS 2 JAZZY</span><span>INVERSE KINEMATICS</span><span>LLM AGENTS</span><span>SO-101</span><span>RASPBERRY PI 5</span></div>
 
     <figure>
-      <div class="frame"><img src="../assets/img/projects/armcar-rviz-alcanzando.webp" width="900" height="595" alt="SO-101 arm in RViz reaching forward" loading="lazy"></div>
-      <figcaption>Fig. 1. SO-101 arm in RViz, reaching forward.</figcaption>
+      <div class="frame"><img src="../assets/img/projects/pituca-rover-iso.webp" width="1000" height="744" alt="3D model of Pituca: four-wheeled rover with the SO-101 arm on top" loading="lazy" style="width:100%;height:auto;display:block"></div>
+      <figcaption>Fig. 1. The whole robot in 3D: four-wheeled rover with the SO-101 arm on top.</figcaption>
     </figure>
 
     <h2><span class="n">01</span>What it does</h2>
@@ -82,6 +82,11 @@
 
     <h2><span class="n">04</span>RViz as a digital twin</h2>
     <p>The URDF uses the <b>real</b> joint limits (calibrated servo ticks), not the nominal ones, so RViz never shows a pose the arm cannot reach. The teleop and the agent publish the same <code>/joint_commands</code> that drives the real arm, so what RViz shows with the Pi off is exactly what the hardware will do.</p>
+    <figure>
+      <div class="frame"><img src="../assets/img/projects/pituca-rover-lado.webp" width="1000" height="701" alt="3D model of Pituca from the side, arm at home" loading="lazy" style="width:100%;height:auto;display:block"></div>
+      <figcaption>Fig. 5. Pituca from the side, with the arm at home.</figcaption>
+    </figure>
+    <p>These are from before the arm went on the rover:</p>
     <div class="fig-grid">
       <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/armcar-rviz-home.webp" width="900" height="595" alt="Home pose" loading="lazy"></div><figcaption>Home</figcaption></figure>
       <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/armcar-rviz-erguido.webp" width="900" height="595" alt="Arm upright" loading="lazy"></div><figcaption>Upright</figcaption></figure>
@@ -102,7 +107,6 @@
     <h2><span class="n">06</span>Next steps</h2>
     <ul>
       <li>Test the full voice + camera loop on the real arm (pick an object it sees).</li>
-      <li>Model the car chassis in the URDF and mount the arm on it.</li>
       <li>Record demonstrations with two cameras for a LeRobot dataset.</li>
     </ul>
 
