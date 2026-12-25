@@ -23,7 +23,7 @@ assets/video/           videos (.mp4 H.264, ideally < 10 MB)
 
 ## Add a project
 
-1. Copy `projects/armcar.html` → `projects/new.html` and edit the text.
+1. Copy `projects/pituca.html` → `projects/new.html` and edit the text.
 2. Copy one card in `projects/index.html` and point it to `new.html`.
 3. Put images in `assets/img/projects/`. Remove the `<div class="todo">` boxes once you add real media.
 
