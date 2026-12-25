@@ -32,10 +32,10 @@
     <p class="lead">A four-wheeled robot with an SO-101 arm that runs on a battery, with no cables. A PC does the thinking, a Raspberry&nbsp;Pi&nbsp;5 moves the hardware, and they talk over ROS&nbsp;2 Jazzy. I drive it with a DualSense controller, joint by joint or with inverse kinematics. You can also just talk to it: a Claude-based agent looks through its two cameras and moves the real robot.</p>
     <div class="tags"><span>ROS 2 JAZZY</span><span>INVERSE KINEMATICS</span><span>LLM AGENTS</span><span>SO-101</span><span>RASPBERRY PI 5</span></div>
 
-    <figure>
-      <div class="frame"><img src="../assets/img/projects/pituca-rover-iso.webp" width="1000" height="744" alt="3D model of Pituca: four-wheeled rover with the SO-101 arm on top" loading="lazy" style="width:100%;height:auto;display:block"></div>
-      <figcaption>Fig. 1. The whole robot in 3D: four-wheeled rover with the SO-101 arm on top.</figcaption>
-    </figure>
+    <div class="fig-grid" style="margin-top:26px">
+      <figure style="margin:0"><div class="frame"><video controls muted playsinline preload="metadata" poster="../assets/video/pituca-rover-indoor-poster.jpg" width="540" height="960" style="width:100%;height:auto;display:block"><source src="../assets/video/pituca-rover-indoor.mp4" type="video/mp4"></video></div><figcaption>Fig. 1a. Pituca driving and moving its arm indoors (no sound).</figcaption></figure>
+      <figure style="margin:0"><div class="frame"><video controls muted playsinline preload="metadata" poster="../assets/video/pituca-cusco-poster.jpg" width="540" height="960" style="width:100%;height:auto;display:block"><source src="../assets/video/pituca-cusco.mp4" type="video/mp4"></video></div><figcaption>Fig. 1b. Out in Cusco (no sound).</figcaption></figure>
+    </div>
 
     <h2><span class="n">01</span>What it does</h2>
     <ul>
@@ -83,8 +83,12 @@
     <h2><span class="n">04</span>RViz as a digital twin</h2>
     <p>The URDF uses the <b>real</b> joint limits (calibrated servo ticks), not the nominal ones, so RViz never shows a pose the arm cannot reach. The teleop and the agent publish the same <code>/joint_commands</code> that drives the real arm, so what RViz shows with the Pi off is exactly what the hardware will do.</p>
     <figure>
+      <div class="frame"><img src="../assets/img/projects/pituca-rover-iso.webp" width="1000" height="744" alt="3D model of Pituca: four-wheeled rover with the SO-101 arm on top" loading="lazy" style="width:100%;height:auto;display:block"></div>
+      <figcaption>Fig. 5. The whole robot in 3D: four-wheeled rover with the SO-101 arm on top.</figcaption>
+    </figure>
+    <figure>
       <div class="frame"><img src="../assets/img/projects/pituca-rover-lado.webp" width="1000" height="701" alt="3D model of Pituca from the side, arm at home" loading="lazy" style="width:100%;height:auto;display:block"></div>
-      <figcaption>Fig. 5. Pituca from the side, with the arm at home.</figcaption>
+      <figcaption>Fig. 6. Pituca from the side, with the arm at home.</figcaption>
     </figure>
     <p>These are from before the arm went on the rover:</p>
     <div class="fig-grid">
