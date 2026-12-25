@@ -29,7 +29,7 @@
     <a class="back" href="index.html">&larr; ALL PROJECTS</a>
     <h1>Swarmbots: Summit XL Swarm that Sorts Trash by Color</h1>
     <div class="meta" style="margin-top:12px"><span class="status research">Research</span></div>
-    <p class="lead">A ROS&nbsp;2 Jazzy + Gazebo Harmonic simulation of mecanum Summit XLS robots with grippers and RGB-D cameras that pick up trash and deliver it to the depot of its color. The pick-up cycle works, and a newer coordinated planner (MILP + A* + CBS) completes the 3-robot mission in simulation. The goal is to record demonstrations and train an ACT imitation-learning policy.</p>
+    <p class="lead">A ROS&nbsp;2 Jazzy + Gazebo Harmonic simulation of mecanum Summit XLS robots with grippers and RGB-D cameras that pick up trash and deliver it to the depot of its color. The pick-up cycle works, and a newer coordinated planner developed by a teammate (MILP + A* + CBS) completes the 3-robot mission in simulation. The goal is to record demonstrations and train an ACT imitation-learning policy.</p>
     <div class="tags"><span>ROS 2 JAZZY</span><span>GAZEBO HARMONIC</span><span>MULTI-ROBOT</span><span>IMITATION LEARNING</span><span>PUCP RESEARCH</span></div>
     <p style="margin-top:16px;font-family:var(--mono);font-size:13px"><a href="https://github.com/leonarpro68-cmd/swarmbots" target="_blank" rel="noopener">Code and docs on GitHub &rarr; swarmbots</a></p>
 
@@ -52,7 +52,7 @@
     </ul>
 
     <h2><span class="n">03</span>Coordinated planning</h2>
-    <p>A newer version plans for the whole team instead of robot by robot. A MILP assigns the pieces, A* and CBS (Conflict-Based Search) find routes that do not conflict, and B&eacute;zier curves with a shared time scaling make them smooth and faster to run. The full mission, with 3 robots, 6 pieces and 3 depots, is validated in Gazebo on one scenario (seed 100); other seeds are still to be tested.</p>
+    <p>A newer version, developed by a teammate, plans for the whole team instead of robot by robot. A MILP assigns the pieces, A* and CBS (Conflict-Based Search) find routes that do not conflict, and B&eacute;zier curves with a shared time scaling make them smooth and faster to run. The full mission, with 3 robots, 6 pieces and 3 depots, is validated in Gazebo on one scenario (seed 100); other seeds are still to be tested.</p>
 
     <h2><span class="n">04</span>Status</h2>
     <table class="specs">
