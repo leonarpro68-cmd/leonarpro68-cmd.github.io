@@ -29,7 +29,7 @@
     <a class="back" href="index.html">&larr; ALL PROJECTS</a>
     <h1>Pituca: Mobile Manipulator with a Voice-Controlled AI Agent</h1>
     <div class="meta" style="margin-top:12px"><span class="status wip">In progress</span></div>
-    <p class="lead">A wheeled robot with an SO-101 arm. A PC does the thinking, a Raspberry&nbsp;Pi&nbsp;5 moves the hardware, and they talk over ROS&nbsp;2 Jazzy. I drive it with a DualSense controller, joint by joint or with inverse kinematics. You can also just talk to it: a Claude-based agent looks through a webcam and moves the real arm.</p>
+    <p class="lead">A four-wheeled robot with an SO-101 arm that runs on a battery, with no cables. A PC does the thinking, a Raspberry&nbsp;Pi&nbsp;5 moves the hardware, and they talk over ROS&nbsp;2 Jazzy. I drive it with a DualSense controller, joint by joint or with inverse kinematics. You can also just talk to it: a Claude-based agent looks through its two cameras and moves the real robot.</p>
     <div class="tags"><span>ROS 2 JAZZY</span><span>INVERSE KINEMATICS</span><span>LLM AGENTS</span><span>SO-101</span><span>RASPBERRY PI 5</span></div>
 
     <figure>
@@ -40,15 +40,15 @@
     <h2><span class="n">01</span>What it does</h2>
     <ul>
       <li><b>DualSense teleoperation</b> over Bluetooth, joint by joint or in Cartesian space with inverse kinematics (pure numpy).</li>
-      <li><b>Differential drive</b> with two DC motors and an L298N, with a watchdog that stops the motors if <code>/cmd_vel</code> stops arriving.</li>
-      <li><b>AI agent</b> built on Claude, with tools to move the arm; every command goes through joint limits and interpolation before reaching the servos.</li>
+      <li><b>Four-wheel drive</b> with one servo per wheel, and a watchdog that stops them if <code>/cmd_vel</code> stops arriving.</li>
+      <li><b>AI agent</b> built on Claude, with tools to move the arm and the wheels. Every arm command goes through joint limits and interpolation before reaching the servos.</li>
       <li><b>Local voice, no cloud:</b> wake word, speech recognition with Whisper (faster-whisper), speech with Piper, and it can be interrupted while talking.</li>
-      <li><b>Animated face</b> on a 0.96&Prime; I2C OLED that changes when the robot thinks, looks or talks.</li>
-      <li><b>Eyes:</b> a USB webcam takes a photo when the agent asks for one, and Claude describes the scene.</li>
+      <li><b>No cables:</b> the whole robot runs on a LiPo battery.</li>
+      <li><b>Eyes:</b> two cameras, one on the turret and one on the gripper. They take a photo when the agent asks for one, and Claude describes the scene.</li>
     </ul>
 
     <h2><span class="n">02</span>Voice agent on the real arm</h2>
-    <p>The voice agent now moves the real SO-101, not only the one in RViz. The PC listens for the wake word (&ldquo;Pituca&rdquo;) and transcribes what I say. Claude picks the arm tool to call, the command goes through limits and interpolation, and the Raspberry&nbsp;Pi&nbsp;5 moves the servos while the OLED face reacts. In the clip I ask it, in Spanish, to move the arm, raise it, go back home and close the gripper. There are English subtitles.</p>
+    <p>I recorded this clip with an earlier version, before the arm went on the four-wheeled rover. Back then it had an animated OLED face. The PC listens for the wake word (&ldquo;Pituca&rdquo;) and transcribes what I say. Claude picks the arm tool to call, the command goes through limits and interpolation, and the Raspberry&nbsp;Pi&nbsp;5 moves the servos. In the clip I ask it, in Spanish, to move the arm, raise it, go back home and close the gripper. There are English subtitles.</p>
     <figure>
       <div class="frame" style="max-width:420px">
         <video controls playsinline preload="metadata" poster="../assets/video/armcar-voice-real-arm-poster.jpg" width="406" height="720" style="width:100%;height:auto;display:block">
@@ -57,7 +57,7 @@
           <track kind="subtitles" src="../assets/video/armcar-voice-real-arm.es.vtt" srclang="es" label="Espa&ntilde;ol">
         </video>
       </div>
-      <figcaption>Fig. 2. Voice commands to the real arm (audio in Spanish, English subtitles).</figcaption>
+      <figcaption>Fig. 2. Voice commands to the real arm, earlier version (audio in Spanish, English subtitles).</figcaption>
     </figure>
     <div class="fig-grid">
       <figure style="margin:0"><div class="frame"><img src="../assets/img/projects/armcar-real-home.webp" width="576" height="720" alt="Real SO-101 arm at home with the gripper open, Raspberry Pi with OLED face behind" loading="lazy"></div><figcaption>Fig. 3a. &ldquo;Go back home&rdquo;: rest pose, gripper open.</figcaption></figure>
@@ -65,7 +65,7 @@
     </div>
     <figure>
       <div class="frame photo"><img src="../assets/img/projects/armcar-oled-face.webp" width="420" height="420" alt="Close-up of the OLED face on the Raspberry Pi" loading="lazy"></div>
-      <figcaption>Fig. 4. Detail: the animated OLED face on the Pi (crop from the video).</figcaption>
+      <figcaption>Fig. 4. The OLED face of the earlier version (crop from the video).</figcaption>
     </figure>
 
     <h2><span class="n">03</span>Architecture</h2>
@@ -74,10 +74,10 @@
       <tr><th>teleop_pkg (PC)</th><td>DualSense teleop: joint by joint or IK</td></tr>
       <tr><th>armcar_description (PC)</th><td>URDF/xacro with official meshes and RViz bridge</td></tr>
       <tr><th>brain_pkg (PC)</th><td>Claude agent node and a terminal client</td></tr>
-      <tr><th>voice_pkg (PC)</th><td>Speech-to-text and text-to-speech nodes</td></tr>
+      <tr><th>voice_pkg</th><td>Speech-to-text and text-to-speech nodes</td></tr>
       <tr><th>arm_driver_pkg (Pi)</th><td>Driver for the 6 ST3215 servos and a calibration CLI</td></tr>
-      <tr><th>motor_driver_pkg (Pi)</th><td>L298N drive with watchdog</td></tr>
-      <tr><th>face_pkg / camera_pkg (Pi)</th><td>OLED face and on-demand webcam capture</td></tr>
+      <tr><th>motor_driver_pkg (Pi)</th><td>Driver for the 4 wheel servos, with watchdog</td></tr>
+      <tr><th>camera_pkg (Pi)</th><td>Takes a photo when asked, one node per camera</td></tr>
     </table>
 
     <h2><span class="n">04</span>RViz as a digital twin</h2>
@@ -100,13 +100,14 @@
     <table class="specs">
       <tr><th>Arm</th><td>SO-101 with 6 Feetech ST3215 servos</td></tr>
       <tr><th>Compute</th><td>Raspberry&nbsp;Pi&nbsp;5 (Ubuntu 24.04 Server) + PC</td></tr>
-      <tr><th>Drive</th><td>2 &times; 12&nbsp;V DC motors, L298N H-bridge</td></tr>
-      <tr><th>I/O</th><td>0.96&Prime; SSD1306 OLED, USB webcam, DualSense, USB mic and speaker on the PC</td></tr>
+      <tr><th>Drive</th><td>4 wheels, each on its own serial-bus servo</td></tr>
+      <tr><th>Power</th><td>LiPo battery, no cables</td></tr>
+      <tr><th>I/O</th><td>2 USB cameras (turret and gripper), DualSense controller</td></tr>
     </table>
 
     <h2><span class="n">06</span>Next steps</h2>
     <ul>
-      <li>Test the full voice + camera loop on the real arm (pick an object it sees).</li>
+      <li>Get it to pick up an object it sees when I ask for it by voice.</li>
       <li>Record demonstrations with two cameras for a LeRobot dataset.</li>
     </ul>
 
